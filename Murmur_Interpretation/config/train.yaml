@@ -1,0 +1,45 @@
+# ==== FEATURE PARAMS ====
+sr: 44100                # analysis sample rate (high-SR, in RAM only)
+target_len_sec: 9        # center-pad/crop to fixed length
+band_low: 20             # band-pass for heart sounds
+band_high: 400
+n_mels: 80               # mel bins
+n_fft: 4096              # FFT window
+hop_length: 256          # ~11.6 ms hop at 44.1k
+fmin: 20
+fmax: 1200
+power: 2.0               # power spectrogram before log
+peak_norm: 0.891         # target peak (-1 dBFS-ish)
+
+# ==== DATA ====
+meta_csv: preprocessed/metadata_processed.csv
+meta_audio_col: path         # ORIGINAL wav path column
+features_dir: features       # where .npy features go
+
+# ==== TRAIN ====
+epochs: 60                   # give scheduler time to work
+batch_size: 32
+lr: 0.001
+weight_decay: 0.0005
+num_workers: 4
+val_split: 0.15
+test_split: 0.15
+random_seed: 42
+
+# SpecAugment (applied on the fly to train batches)
+specaug:
+  freq_mask_param: 16
+  time_mask_param: 48
+  num_freq_masks: 2
+  num_time_masks: 2
+
+# Early stopping
+patience: 10                 # a bit longer since LR reduces on plateau
+
+# Checkpoints / logs
+out_dir: runs/murmur_crnn
+
+
+# Additional Params for stride , topk
+stride_sec: 1.0
+topk_windows: 5

@@ -1,0 +1,47 @@
+# patient-wise + augment + 30–800 Hz
+exp_name: murmur_crnn_pwg
+features_meta_csv: data/pcg_meta.csv   # columns: filepath,label[,patient_id]
+
+# audio -> mel
+sr: 4000
+band_low: 30
+band_high: 800
+n_mels: 128
+fmin: 20
+fmax: 1200
+win_length: 0.050
+hop_length: 0.010
+
+# training
+epochs: 60
+batch_size: 32
+num_workers: 4
+optimizer: adamw
+lr: 3e-4
+weight_decay: 1e-4
+scheduler: cosine
+warmup_epochs: 5
+ema_decay: 0.999
+early_stop_patience: 10
+
+# loss
+loss: focal
+focal_gamma: 2.0
+label_smoothing: 0.05
+
+# augmentation
+time_stretch: [0.9, 1.1]      # prob 0.5
+pitch_shift_semitones: [-1, 1] # prob 0.5
+noise_snr_db: [10, 25]        # prob 0.5
+specaug_time_mask: 48
+specaug_freq_mask: 12
+mixup_alpha: 0.2
+
+# splits
+kfolds: 5
+patient_split: true
+use_weighted_sampler: true
+
+# checkpoint + threshold
+out_dir: runs/murmur_crnn_pwg
+tuned_threshold_path: runs/murmur_crnn_pwg/tuned_threshold.txt

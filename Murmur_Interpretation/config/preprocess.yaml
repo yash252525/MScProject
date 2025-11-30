@@ -1,0 +1,7 @@
+wavelet:       coif5
+wavelet_level: 3
+alpha:         0.05
+heart_low:     20
+heart_high:    400
+down_factors:  [8, 8, 4]
+num_workers:   8

@@ -1,0 +1,117 @@
+#RAG Pipeline Preparation for Project -> Completed
+Data ingestion, chunking, embeddings , Vector DB , Semantic Search
+
+#CNN basics and understanding --> Completed
+strides(low level features), padding,Pooling(max values), CNN Architecture
+
+#NLP (Approaches Heuristic, ML DL)
+
+Data Acquisition
+web scraping, Public datasets
+
+Text Pre-processing
+HTML, URL , stop words, POS(T), stemming, lemmatization, lower case , spell check(TextBlob), Parsing
+punctiations, tokenization
+nltk,TextBlob,regex,PorterStemmer,,WordNetLemmatizer
+
+Feature Engineering (Corpus{all words in dataset, including repetitions },Vocabulary{number of unique words in dataset},Word{every word in document},Document{each line or sentence})
+One Hot Encoding -> single word , sparsity(spar vector), no shape flexibility for vectors
+Bag of Words {CountVectorizer }(Uni- gram example) -> omits OOV words, still no semantics,
+N - Gram -> bi gram, tri gram, (n) grams
+
+Word2Vec (Embeddings and vectorization for data) gensim , nltk(word,sentence tokenizer)
+CBOW (Continuous Bag of Words) -> Finds target using context {softmax function for back propogation to reduce liss}
+skip gram (Reversal of CBOW) -> Finds context using target
+
+Modelling
+WIP
+Deployment
+WIP
+
+
+# Streamlit Tutorials (Considering it for Framework)
+created test programs
+Tutorial Completed
+
+
+# MongoDB to be considered (Better Optimizations as compared to MySQL,Postgres for Object collection)
+Tutorials completed
+
+
+######################
+
+✅ RAG Pipeline Setup — Step-by-Step Plan
+1. Data Preprocessing (tiktoken)
+
+Load and structure your JSON datasets
+
+Chunk content (e.g. per condition/symptom, sectioned into 200–500 tokens)
+
+Clean and remove irrelevant data (like "© Crown", navigation links, etc.)
+
+# References
+https://www.acorn.io/resources/learning-center/retrieval-augmented-generation/
+
+
+
+2. Embedding Generation   --> Done
+
+BGE / Transformer Models
+Choose an embedding model (e.g., sentence-transformers or DeepSeek)
+
+Generate vector embeddings for each chunk
+
+    Attach metadata (title, category, source file)
+
+3. Vector Store Setup    --> Done
+
+Choose a vector DB: FAISS (offline) or ChromaDB for now
+
+    Index embeddings and metadata
+
+4. Retriever Module      --> Done (Created in testing model, accurate enough to proceed with model)
+
+Implement top-k semantic search from vector DB
+
+    Optional: add hybrid search with keyword filter
+
+5. LLM Integration (Generator)  --> Testing Done --> Implementation Completed
+
+Use DeepSeek API to query with: {user query + retrieved context}
+
+Format prompt with context + instructions
+
+    Generate final answer
+
+6. RAG Pipeline API / Interface --> Done
+
+Build a Streamlit endpoint for RAG
+
+    Pass medical queries and return generated answers
+
+7. Testing & Evaluation --> Done
+
+Test sample queries for lab tests, symptoms, treatments
+
+    Check response accuracy, hallucinations, latency
+
+8. Enhancements (Optional)
+
+# Add caching for repeated queries
+
+# Add citation support in answers
+
+# UI integration (chat, report reader)
+
+
+
+####
+
+
+For Heart Murmur interpretation, lot of notes are prepared but on paper
+as this topic had a lot of sub topics and complicated understandings.
+Please reach out to me in case of notes upon this topic.
+
+
+
+
